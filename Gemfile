@@ -5,14 +5,14 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.3.14'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.4'
+gem 'rails', '~> 8.1.4'
 # Use postgresql as the database for Active Record
 gem 'pg', '>= 0.18', '< 2.0'
 # Use Puma as the app server
-gem 'puma', '~> 7.2'
+gem 'puma', '~> 8.1.4'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # Needed for caching
-gem 'connection_pool', '~> 2.5'
+gem 'connection_pool', '~> 3'
 gem 'csv'
 gem 'jbuilder', '~> 2.15'
 gem 'redis', '~> 5.4'
@@ -28,8 +28,8 @@ gem 'rack-cors', '~> 2.0'
 gem 'oj', '~> 3.17'
 # Required gems for QA and linked data access
 gem 'linkeddata', '~> 3.2'
-# NOTE: Geomash needs to be updated to updated to handle the breaking changes in
-gem 'qa', '~> 5.15'
+# NOTE: Geomash needs to be updated handle the breaking changes in
+gem 'qa', '~> 5.17'
 
 gem 'faraday', '~> 1.10'
 gem 'faraday_middleware', '~> 1.2'
@@ -48,8 +48,8 @@ group :development, :test do
   gem 'dotenv-rails', '~> 2.8'
   gem 'factory_bot_rails', '~> 6.5'
   gem 'faker', '~> 3.5'
-  gem 'rspec-rails', '~> 7.1'
-  gem 'rubocop', '~> 1.81', require: false
+  gem 'rspec-rails', '~> 8.1'
+  gem 'rubocop', '~> 1.93.0', require: false
   gem 'rubocop-factory_bot', '~> 2.28', require: false
   gem 'rubocop-performance', '~> 1.15', require: false
   gem 'rubocop-rails', '~> 2.34', require: false
