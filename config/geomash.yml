@@ -1,8 +1,17 @@
 default: &default
   tgn_enabled: true
-  geonames_username: <%= ENV.fetch('GEONAMES_USERNAME') { Rails.application.secrets.dig(:geonames_user) } %>
-  google_key: <%= ENV.fetch('GOOGLE_MAPS_API_KEY') { Rails.application.secrets.dig(:google_maps_api_key) } %>
-  parser_cache_enabled: false
+  geonames_username: <%= ENV.fetch('GEONAMES_USERNAME') { Rails.application.credentials[:geonames_user] } %>
+  google_key: <%= ENV.fetch('GOOGLE_MAPS_API_KEY') { Rails.application.credentials[:google_maps_api_key] } %>
+  timeout: 10
+  cache_enabled: true
+  # Seconds a response is cached (7 days).
+  cache_ttl: 604800
+  # A store name: memory, null_store, redis_cache_store or mem_cache_store.
+  # Unset or rails uses Rails.cache when available. For connection options or a
+  # file store, set Geomash.cache_store in Ruby instead.
+  cache_store: rails
+  parser_cache_enabled: true # Specific for enabling geocoder's cache for parsing terms from google, bing, etc
+
 
 development:
   <<: *default
@@ -15,3 +24,4 @@ staging:
 
 production:
   <<: *default
+  cache_ttl: 1209600 # bump the cache to 14 days on production
