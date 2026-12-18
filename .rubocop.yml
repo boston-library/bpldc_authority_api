@@ -3,6 +3,7 @@ plugins:
   - rubocop-rails
   - rubocop-performance
   - rubocop-factory_bot
+  - rubocop-rspec_rails
 
 AllCops:
   Exclude:
@@ -11,7 +12,7 @@ AllCops:
     - 'scratch.rb'
   DisplayCopNames: true
   DisabledByDefault: true
-  TargetRubyVersion: 3.3
+  TargetRubyVersion: 3.4
 
 ####################### BUNDLER/GEMSPEC ###############################
 Bundler/OrderedGems:

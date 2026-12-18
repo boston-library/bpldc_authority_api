@@ -12,25 +12,28 @@ min_threads_count = ENV.fetch('RAILS_MIN_THREADS') { max_threads_count }
 app_dir = File.expand_path('..', __dir__)
 
 threads min_threads_count, max_threads_count
-workers ENV.fetch('WEB_CONCURRENCY') { 2 }
+max_io_threads max_threads_count
 
-# Specifies the `worker_timeout` threshold that Puma will use to wait before
-# terminating a worker in development environments.
-#
-worker_timeout rails_env == 'development' ? 3600 : 60
+workers ENV.fetch('WEB_CONCURRENCY') { 2 }
 
 environment rails_env
 
-wait_for_less_busy_worker
+cluster do
+  # Specifies the `worker_timeout` threshold that Puma will use to wait before
+  # terminating a worker in development environments. Only needs to be set in cluster mode
+  worker_timeout rails_env == 'development' ? 3600 : 60
 
-preload_app!
+  wait_for_less_busy_worker
 
-before_fork do
-  ActiveRecord::Base.connection_pool.disconnect! if defined?(ActiveRecord)
-end
+  preload_app!
 
-before_worker_boot do
-  ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
+  before_fork do
+    ActiveRecord::Base.connection_pool.disconnect! if defined?(ActiveRecord)
+  end
+
+  before_worker_boot do
+    ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
+  end
 end
 
 if %w(staging production).member?(rails_env)
