@@ -62,8 +62,8 @@ group :test do
   gem 'coveralls_reborn', require: false
   gem 'database_cleaner-active_record', '>= 2.2'
   gem 'rails-controller-testing'
-  gem 'shoulda-matchers', '~> 6.4'
-  gem 'simplecov', '~> 0.22'
+  gem 'shoulda-matchers', '~> 8.0'
+  gem 'simplecov', require: false
   gem 'vcr', '~> 6.4'
   gem 'webmock', '~> 4.4'
 end

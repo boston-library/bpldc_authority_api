@@ -10,6 +10,7 @@ class Bpldc::Authority < ApplicationRecord
   }.freeze
 
   validates :code, presence: true, uniqueness: true
+  validates :name, presence: true
 
   after_commit :clear_authority_cache
 

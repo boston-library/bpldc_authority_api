@@ -27,7 +27,7 @@ Coveralls.wear!('rails')
 
 SimpleCov.formatter = Coveralls::SimpleCov::Formatter
 SimpleCov.start do
-  add_filter '/spec/'
+  skip '/spec/'
 end
 
 require 'vcr'
