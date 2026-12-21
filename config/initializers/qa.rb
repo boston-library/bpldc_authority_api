@@ -31,3 +31,5 @@ Qa.config do |config|
   # When true, IP data will not be logged (default for backward compatibility)
   config.suppress_ip_data_from_log = true
 end
+
+Qa::Authorities::Geonames.username = ENV.fetch('GEONAMES_USERNAME') { Rails.application.credentials[:geonames_user] }

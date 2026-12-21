@@ -10,5 +10,6 @@ RSpec.describe Bpldc::License, type: :model do
 
   describe 'validations' do
     it { is_expected.to validate_presence_of(:label) }
+    it { is_expected.to validate_uniqueness_of(:uri).scoped_to(:label).allow_nil }
   end
 end

@@ -1,9 +1,9 @@
-FROM ruby:3.3.14
+FROM ruby:3.4.13
 
 LABEL maintainer="bbarber@bpl.org, eenglish@bpl.org"
 
 ENV LANG=C.UTF-8 \
-    BUNDLER_VERSION=4.0.24
+    BUNDLER_VERSION=4.0.25
 
 RUN apt-get update -qq \
     && DEBIAN_FRONTEND=noninteractive apt-get install -qq --no-install-recommends apt-utils

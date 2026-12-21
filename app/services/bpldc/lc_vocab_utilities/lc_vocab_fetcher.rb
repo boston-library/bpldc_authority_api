@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'faraday'
-require 'faraday_middleware'
+require 'faraday/follow_redirects'
 
 module Bpldc
   module LcVocabUtilities
@@ -17,7 +17,7 @@ module Bpldc
 
         puts "Seeding #{bpldc_class} values"
         connection = Faraday.new(lc_url) do |f|
-          f.use FaradayMiddleware::FollowRedirects, limit: 3
+          f.response :follow_redirects, limit: 3
           f.adapter Faraday.default_adapter
         end
         lc_response = connection.get
