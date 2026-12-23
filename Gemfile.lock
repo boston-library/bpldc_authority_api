@@ -339,7 +339,7 @@ GEM
       date
       stringio
     public_suffix (7.1.0)
-    puma (8.1.4)
+    puma (8.1.5)
       nio4r (~> 2.0)
     qa (5.17.0)
       activerecord-import
@@ -816,7 +816,7 @@ CHECKSUMS
   prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
   psych (5.5.4) sha256=9f7100b448b06a7950bc71b73af5ebf0ba46554822b13402fa9bdebe9c5b0c95
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
-  puma (8.1.4) sha256=71859def3f0e055cd10307b608eb629b58d318b38af2e6fbb3aa6f8846c4b912
+  puma (8.1.5) sha256=e685fe2fd930fce6a480d7feb5af2ba5f722d5be5f38bbc9d0225693a6f06701
   qa (5.17.0) sha256=f71fa673ac337bb45633809681f74d838c69a59bc4e2f45258c8fc4420e16d31
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
