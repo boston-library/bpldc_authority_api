@@ -33,3 +33,25 @@ Qa.config do |config|
 end
 
 Qa::Authorities::Geonames.username = ENV.fetch('GEONAMES_USERNAME') { Rails.application.credentials[:geonames_user] }
+
+# Patches below are a stopgap to restore functionality for fetching labels for terms from Getty vocabs,
+# in response to upstream changes in the data model returned by Getty APIs beginning December 2026.
+# It should be removed once https://github.com/samvera/questioning_authority/issues/426 is closed
+module GettyAATPatch
+  def find_url(id)
+    "#{getty_vocab_url}/aat/#{id}.json"
+  end
+end
+
+module GettyUlanPatch
+  def find_url(id)
+    "#{getty_vocab_url}/ulan/#{id}.json"
+  end
+
+  def getty_vocab_url
+    @getty_vocab_url ||= (Qa.config.linked_data_authority_configs.dig(:GETTY_AAC, :search, :urls, :getty_vocab_url) || 'https://vocab.getty.edu')
+  end
+end
+
+Qa::Authorities::Getty::Ulan.prepend(GettyUlanPatch)
+Qa::Authorities::Getty::AAT.prepend(GettyAATPatch)
