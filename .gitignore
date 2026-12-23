@@ -29,6 +29,7 @@ scratch.rb
 .env.*
 !.env.example
 !.env.jenkins
+.tool-versions
 
 # Ignore all RubyMine temp files
 .idea/
